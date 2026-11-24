@@ -20,7 +20,9 @@ export class Movies {
 
   public constructor() {
     effect(() => {
-      const moviesGenres = this.moviesService.getMoviesGenres();
+      const currentGenre = this.currentGenre();
+      const movies = this.moviesService.getMoviesGenres();
+      const moviesGenres = currentGenre ? { [currentGenre]: movies[currentGenre] } : movies;
 
       this.moviesGenres.set(moviesGenres);
       console.log(moviesGenres);

@@ -7,6 +7,7 @@ import { CacheService } from './services/cache-service/cache.service';
 import { noAuthGuard } from './guards/no-auth-guard';
 import { Movies } from './pages/movies/movies';
 import { MyList } from './pages/my-list/my-list';
+import { Details } from './pages/details/details';
 
 export const routes: Routes = [
   {
@@ -34,6 +35,10 @@ export const routes: Routes = [
       {
         path: 'my-list',
         component: MyList,
+      },
+      {
+        path: ':id',
+        component: Details,
       },
     ],
   },

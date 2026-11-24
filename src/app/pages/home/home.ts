@@ -18,5 +18,6 @@ export class Home implements OnInit {
 
   public ngOnInit(): void {
     this.moviesService.getMovies().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+    this.moviesService.getGenres();
   }
 }

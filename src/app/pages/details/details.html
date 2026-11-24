@@ -1,0 +1,12 @@
+@if (movie(); as movie) {
+  <app-banner [movieDefined]="movie" />
+
+  <div class="container box">
+    <h1>Sinopse da Obra</h1>
+    <p>
+      {{ movie.description }}
+    </p>
+  </div>
+
+  <app-button class="button container" textButton="Voltar" (onClick)="back()" [isButtonEnable]="true" />
+}

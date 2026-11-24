@@ -10,6 +10,7 @@ export class MoviesService {
     // htttpClient nativo angular , faz conexao com back e front , para chamadas htttp
 
     public readonly movies = signal<IMovie[]>([]);
+    public readonly genres = signal<string[]>([]);
 
     public getMovies() {
         return this.httpClient
@@ -18,12 +19,14 @@ export class MoviesService {
     }
 
     // new Set retorna array sem duplicaçao
-    public getGenres(): string[] {
+    public getGenres() {
         const movies = this.movies();
         const genres = movies.map((movie) => movie.gender);
         const genresSet = new Set(genres);
 
-        return Array.from(genresSet);
+        this.genres.set(Array.from(genresSet));
+
+        return Array.from(genres);
     }
 
     public getMoviesGenres() {
@@ -36,5 +39,11 @@ export class MoviesService {
 
             return { ...previous, [current]: movieFiltered };
         }, initiaValue);
+    }
+
+    public getMovieById(id: string) {
+        const movies = this.movies();
+
+        return movies.find((movie) => movie.id === id);
     }
 }

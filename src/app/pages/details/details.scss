@@ -1,0 +1,22 @@
+:host {
+  padding-bottom: 40px;
+  display: block;
+}
+
+.box {
+  margin-top: 40px;
+  padding: 24px;
+
+  background-color: var(--color-contrast);
+  border-radius: 20px;
+  display: block;
+
+  > h1 {
+    margin-bottom: 16px;
+  }
+}
+
+.button {
+  display: block;
+  width: 200px;
+}

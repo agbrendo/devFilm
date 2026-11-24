@@ -1,14 +1,19 @@
-<h3 class="genre">
-  {{ genre() }}
-</h3>
-<ul class="movies">
+@if (!isFiltered()) {
+  <h3 class="genre">
+    {{ genre() }}
+  </h3>
+}
+
+<ul class="movies" [class.filtered]="isFiltered()">
   @for (movie of movies(); track movie.id) {
     <li class="movies__card">
-      <img [src]="movie.imageUrl" [alt]="movie.title" />
-      <div class="information">
-        <h4>{{ movie.title }}</h4>
-        <p>{{ movie.duration }} min</p>
-      </div>
+      <button (click)="detaiils(movie.id)">
+        <img [src]="movie.imageUrl" [alt]="movie.title" />
+        <div class="information">
+          <h4>{{ movie.title }}</h4>
+          <p>{{ movie.duration }} min</p>
+        </div>
+      </button>
     </li>
   }
 </ul>

@@ -58,6 +58,7 @@ export class Register {
       name: this.form.controls.name.value,
       email: this.form.controls.email.value,
       password: this.form.controls.password.value,
+      listMovies: [],
     };
 
     this.isLoading.set(true);

@@ -1,25 +1,22 @@
-@if (movieRandom(); as movieRandom) {
+@if (movie(); as movie) {
   <section>
-    <img [src]="movieRandom.imageUrl" [alt]="movieRandom.title" />
+    <img [src]="movie.imageUrl" [alt]="movie.title" />
 
     <div class="boxInfo container">
-      <h1>{{ movieRandom.title }}</h1>
+      <h1>{{ movie.title }}</h1>
 
       <div class="boxInfo__informations">
         <span>
-          {{ movieRandom.gender }}
+          {{ movie.gender }}
         </span>
 
-        <span class="ball">
+        <span class="ball"> </span>
 
-        </span>
-        
-        <span>{{ movieRandom.duration }} min
-
-        </span>
-
+        <span>{{ movie.duration }} min </span>
       </div>
-      <p class="description">{{ movieRandom.description }}</p>
+      @if (!movieDefined()) {
+        <p class="description">{{ movie.description }}</p>
+      }
     </div>
   </section>
 }
