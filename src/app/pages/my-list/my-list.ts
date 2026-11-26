@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { CacheService } from '../../services/cache-service/cache.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './my-list.scss',
   templateUrl: './my-list.html',
 })
-export class MyList {}
+export class MyList {
+  private readonly cacheService = inject(CacheService);
+
+  protected readonly moviesList = signal<string[]>(this.cacheService.getUser().listMovies);
+}

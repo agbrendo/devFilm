@@ -6,14 +6,29 @@
 
 <ul class="movies" [class.filtered]="isFiltered()">
   @for (movie of movies(); track movie.id) {
+    @let isMovieActive = isActive(movie.id);
+
     <li class="movies__card">
-      <button (click)="detaiils(movie.id)">
+      <button class="buttonDetail" (click)="detaiils(movie.id)">
         <img [src]="movie.imageUrl" [alt]="movie.title" />
         <div class="information">
           <h4>{{ movie.title }}</h4>
           <p>{{ movie.duration }} min</p>
         </div>
       </button>
+
+      @if (!isLoading()) {
+        <button
+          (click)="favorite(movie.id)"
+          class="favorite"
+          [class.favorite--active]="isMovieActive"
+        >
+          <mat-icon>favorite</mat-icon>
+        </button>
+
+      }@else {
+        <div class="loading"></div>
+      }
     </li>
   }
 </ul>

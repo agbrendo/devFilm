@@ -1,0 +1,15 @@
+.myList {
+  padding-block: 40px;
+
+  > h1 {
+    margin-block: 24px;
+  }
+}
+
+.count {
+  color: var(--color-text);
+  background: var(--background-color);
+
+  padding: 8px;
+  border-radius: 8px;
+}
