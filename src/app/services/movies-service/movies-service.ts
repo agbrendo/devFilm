@@ -46,4 +46,8 @@ export class MoviesService {
 
         return movies.find((movie) => movie.id === id);
     }
+
+    public getMoviesById(ids: string[]): IMovie[] {
+        return ids.map((id) => this.getMovieById(id)).filter((movie) => !!movie);
+    }
 }

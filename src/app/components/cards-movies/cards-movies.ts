@@ -1,4 +1,12 @@
-import { Component, computed, DestroyRef, inject, input, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { IMovie } from '../../services/movies-service/movies-service.model';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -15,8 +23,10 @@ import { CacheService } from '../../services/cache-service/cache.service';
 })
 export class CardsMovies {
   public readonly movies = input.required<IMovie[]>();
-  public readonly genre = input.required<string>();
-  public readonly isFiltered = input<boolean>();
+  public readonly genre = input<string>();
+  public readonly isFiltered = input<boolean>(false, {
+    transform: booleanAttribute,
+  });
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly authService = inject(AuthService);

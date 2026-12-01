@@ -8,13 +8,13 @@ import {
 } from '@angular/forms';
 import { Button } from '../../components/button/button/button';
 import { Validators } from '../../validators';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth-service/auth.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CacheService } from '../../services/cache-service/cache.service';
 
 @Component({
-  imports: [Input, ReactiveFormsModule, Button],
+  imports: [Input, ReactiveFormsModule, Button, RouterLink],
   providers: [AuthService, CacheService],
   selector: 'app-login',
   styleUrl: './login.scss',

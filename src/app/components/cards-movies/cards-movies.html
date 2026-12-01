@@ -1,4 +1,4 @@
-@if (!isFiltered()) {
+@if (!isFiltered() && genre()) {
   <h3 class="genre">
     {{ genre() }}
   </h3>
@@ -25,8 +25,7 @@
         >
           <mat-icon>favorite</mat-icon>
         </button>
-
-      }@else {
+      } @else {
         <div class="loading"></div>
       }
     </li>
